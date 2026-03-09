@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おみくじ神社</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}header{padding:2rem;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}h1{font-size:2rem;margin-bottom:.4rem}.sub{color:#94a3b8;font-size:.9rem}main{max-width:800px;margin:2rem auto;padding:0 1.5rem}.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem}h2{color:#38bdf8;margin-bottom:1rem;font-size:1.1rem}.btn{padding:.7rem 1.5rem;background:#38bdf8;border:none;border-radius:6px;color:#0f172a;cursor:pointer;font-size:.95rem;font-family:inherit;font-weight:700;margin:.3rem;transition:opacity .2s}.btn:hover{opacity:.8}.btn.red{background:#ef4444;color:#fff}.btn.green{background:#10b981;color:#fff}.btn.yellow{background:#f59e0b;color:#000}.result{margin-top:1rem;padding:1rem;background:rgba(255,255,255,.03);border-radius:6px;line-height:2}
+body{background:linear-gradient(180deg,#1a0a00,#2d1810);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.shrine{font-size:5rem;margin:2rem 0;cursor:pointer;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.draw-btn{padding:1rem 3rem;font-size:1.2rem;background:linear-gradient(135deg,#dc2626,#991b1b);border:none;border-radius:50px;color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 4px 20px rgba(220,38,38,.4);margin-bottom:2rem;transition:transform .2s}
+.draw-btn:hover{transform:scale(1.05)}
+.result-card{background:rgba(255,240,200,.05);border:2px solid rgba(255,200,0,.3);border-radius:16px;padding:2rem;text-align:center;max-width:340px;width:90%;display:none;animation:fadeIn .5s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fortune-level{font-size:2.5rem;font-weight:900;margin-bottom:1rem}
+.fortune-item{border-top:1px solid rgba(255,200,0,.1);padding:.8rem 0;display:flex;justify-content:space-between}
+.fortune-label{color:#94a3b8;font-size:.85rem}
+.fortune-value{color:#fbbf24;font-weight:bold;font-size:.9rem}
+.message{font-style:italic;color:#a8dadc;margin-top:1rem;line-height:1.8;font-size:.9rem}
+</style></head><body>
+<header style="width:100%"><h1>⛩ おみくじ神社</h1><p class="sub">参拝してご縁をいただきましょう</p></header>
+<div class="shrine" onclick="draw()" title="タップして引く">⛩</div>
+<button class="draw-btn" onclick="draw()">おみくじを引く</button>
+<div class="result-card" id="result"></div>
+<script>
+const fortunes=[
+  {level:"大吉",color:"#ffd700",items:{恋愛:"成就",仕事:"昇進",健康:"絶好調",金運:"臨時収入",学業:"合格"},msgs:["思い切って行動することが吉","笑顔が福を呼ぶ","チャンスは今日来る"]},
+  {level:"中吉",color:"#38bdf8",items:{恋愛:"良縁",仕事:"着実に前進",健康:"良好",金運:"小さな喜び",学業:"努力が報われる"},msgs:["焦らずじっくり","周りへの感謝を忘れずに","地道な努力が実を結ぶ"]},
+  {level:"吉",color:"#10b981",items:{恋愛:"縁あり",仕事:"安定",健康:"普通",金運:"現状維持",学業:"コツコツ"},msgs:["平穏な日々に感謝","小さな幸せを大切に","今日も一日、無事に過ごせる"]},
+  {level:"小吉",color:"#94a3b8",items:{恋愛:"焦らずに",仕事:"もう少し",健康:"休息が必要",金運:"節約を",学業:"復習を"},msgs:["急がば回れ","今は準備の時期","内側を整える時"]},
+  {level:"末吉",color:"#f59e0b",items:{恋愛:"もう少し待って",仕事:"慎重に",健康:"無理禁物",金運:"出費注意",学業:"基礎から"},msgs:["石橋を叩いて渡れ","今日は控えめに","明日はきっと良い日"]},
+  {level:"凶",color:"#ef4444",items:{恋愛:"時期ではない",仕事:"慎重に行動",健康:"注意が必要",金運:"大きな出費注意",学業:"集中力散漫"},msgs:["試練は成長のため","今日は無理せず","凶を引いた日が一番強くなる日"]},
+];
+const weights=[30,25,25,10,8,2];
+function draw(){
+  let r=Math.random()*100,cum=0,f=fortunes[0];
+  for(let i=0;i<weights.length;i++){cum+=weights[i];if(r<cum){f=fortunes[i];break;}}
+  const msg=f.msgs[Math.floor(Math.random()*f.msgs.length)];
+  const card=document.getElementById("result");
+  card.style.display="block";
+  card.innerHTML=`
+    <div class="fortune-level" style="color:${f.color}">${f.level}</div>
+    ${Object.entries(f.items).map(([k,v])=>`
+      <div class="fortune-item">
+        <span class="fortune-label">${k}</span>
+        <span class="fortune-value">${v}</span>
+      </div>`).join("")}
+    <p class="message">「${msg}」</p>`;
+}
+</script></body></html>
